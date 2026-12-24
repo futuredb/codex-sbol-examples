@@ -1,0 +1,510 @@
+{
+  "mock": true,
+  "title": "История платежей",
+  "locale": "ru-RU",
+  "currency": "RUB",
+  "timeZone": "Europe/Moscow",
+  "asOf": "2026-12-24T20:45:00+03:00",
+  "fromDate": "2026-12-18",
+  "conventions": {
+    "dates": "Для «Сегодня» и «Вчера» используйте дату asOf. Порядок операций от новых к старым.",
+    "amountKopecks": "Суммы в копейках. Минус означает списание со счёта accountId, плюс означает зачисление. Комиссия включена в сумму операции.",
+    "status": "Только completed меняет баланс. У pending зарезервированная сумма holdKopecks уменьшает доступный остаток. Отменённые и отклонённые операции на остатки не влияют.",
+    "internal": "Одна операция по двум своим счетам. Сумма списывается с accountId и зачисляется на targetAccountId. При фильтрации по счёту учитывайте обе стороны, для получателя меняйте знак.",
+    "totals": "Итоги учитывают проведённые операции, кроме переводов между своими счетами. Поступления включают возвраты по дате зачисления.",
+    "refunds": "Возврат ссылается на originalTransactionId. В покупке перечислены refundTransactionIds. Возврат меньше суммы покупки означает частичный возврат.",
+    "monthly": "Итоги за месяц охватывают только даты в наборе."
+  },
+  "accounts": [
+    {
+      "id": "main",
+      "name": "Основная карта",
+      "type": "debit_card",
+      "network": "Мир",
+      "last4": "4821",
+      "openingBalanceKopecks": 4520771,
+      "balanceKopecks": 7580400,
+      "heldKopecks": 0,
+      "availableKopecks": 7580400
+    },
+    {
+      "id": "digital",
+      "name": "Цифровая карта",
+      "type": "virtual_card",
+      "network": "Мир",
+      "last4": "9036",
+      "openingBalanceKopecks": 2502826,
+      "balanceKopecks": 2212326,
+      "heldKopecks": 438900,
+      "availableKopecks": 1773426
+    },
+    {
+      "id": "savings",
+      "name": "Накопительный счёт",
+      "type": "savings",
+      "last4": "6275",
+      "openingBalanceKopecks": 30161741,
+      "balanceKopecks": 31361741,
+      "heldKopecks": 0,
+      "availableKopecks": 31361741
+    }
+  ],
+  "summary": {
+    "count": 29,
+    "completedCount": 26,
+    "inflowKopecks": 7574000,
+    "outflowKopecks": 3604871,
+    "refundsIncludedKopecks": 129000,
+    "netChangeKopecks": 3969129
+  },
+  "monthly": [
+    {
+      "month": "2026-12",
+      "count": 29,
+      "completedCount": 26,
+      "inflowKopecks": 7574000,
+      "outflowKopecks": 3604871,
+      "refundsIncludedKopecks": 129000,
+      "netChangeKopecks": 3969129
+    }
+  ],
+  "categories": [
+    {
+      "id": "groceries",
+      "name": "Продукты",
+      "lucideIcon": "shopping-basket"
+    },
+    {
+      "id": "cafe",
+      "name": "Кафе и рестораны",
+      "lucideIcon": "utensils"
+    },
+    {
+      "id": "taxi",
+      "name": "Такси",
+      "lucideIcon": "car-front"
+    },
+    {
+      "id": "transit",
+      "name": "Общественный транспорт",
+      "lucideIcon": "train-front"
+    },
+    {
+      "id": "shopping",
+      "name": "Покупки",
+      "lucideIcon": "shopping-bag"
+    },
+    {
+      "id": "transfers",
+      "name": "Переводы людям",
+      "lucideIcon": "users"
+    },
+    {
+      "id": "own",
+      "name": "Между своими счетами",
+      "lucideIcon": "arrow-left-right"
+    },
+    {
+      "id": "salary",
+      "name": "Зарплата",
+      "lucideIcon": "briefcase-business"
+    },
+    {
+      "id": "bills",
+      "name": "ЖКХ",
+      "lucideIcon": "lightbulb"
+    },
+    {
+      "id": "health",
+      "name": "Здоровье",
+      "lucideIcon": "heart-pulse"
+    },
+    {
+      "id": "entertainment",
+      "name": "Развлечения",
+      "lucideIcon": "ticket"
+    },
+    {
+      "id": "subscriptions",
+      "name": "Подписки",
+      "lucideIcon": "repeat-2"
+    },
+    {
+      "id": "gifts",
+      "name": "Подарки",
+      "lucideIcon": "package"
+    }
+  ],
+  "types": {
+    "purchase": "Покупка",
+    "payment": "Оплата услуг",
+    "transfer": "Перевод",
+    "internal": "Перевод между своими счетами",
+    "refund": "Возврат",
+    "salary": "Зарплата"
+  },
+  "statuses": {
+    "completed": "Выполнено",
+    "pending": "В обработке",
+    "declined": "Отклонено",
+    "cancelled": "Отменено"
+  },
+  "methods": {
+    "card": "Оплата картой",
+    "online": "Оплата в интернете",
+    "sbp": "СБП",
+    "qr": "По QR-коду",
+    "auto": "Автоплатёж",
+    "bank": "Зачисление на счёт",
+    "internal": "Между своими счетами"
+  },
+  "transactions": [
+    {
+      "id": "demo-1224-2038",
+      "timestamp": "2026-12-24T20:38:00+03:00",
+      "title": "Яндекс Маркет",
+      "amountKopecks": -438900,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "gifts",
+      "method": "online",
+      "status": "pending",
+      "statusReason": "Сумма зарезервирована до подтверждения магазина",
+      "holdKopecks": 438900
+    },
+    {
+      "id": "demo-1224-1754",
+      "timestamp": "2026-12-24T17:54:00+03:00",
+      "title": "Анна К.",
+      "amountKopecks": 245000,
+      "accountId": "main",
+      "type": "transfer",
+      "categoryId": "transfers",
+      "method": "sbp",
+      "status": "completed",
+      "note": "За билет в театр",
+      "bank": "Т-Банк",
+      "initials": "АК"
+    },
+    {
+      "id": "demo-1224-1326",
+      "timestamp": "2026-12-24T13:26:00+03:00",
+      "title": "ВкусВилл",
+      "amountKopecks": -143680,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "groceries",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1224-1012",
+      "timestamp": "2026-12-24T10:12:00+03:00",
+      "title": "Ozon",
+      "amountKopecks": 129000,
+      "accountId": "digital",
+      "type": "refund",
+      "categoryId": "shopping",
+      "method": "online",
+      "status": "completed",
+      "note": "Возврат за чехол",
+      "originalTransactionId": "demo-1219-1152"
+    },
+    {
+      "id": "demo-1224-0847",
+      "timestamp": "2026-12-24T08:47:00+03:00",
+      "title": "Кофемания",
+      "amountKopecks": -39000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "cafe",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1223-2142",
+      "timestamp": "2026-12-23T21:42:00+03:00",
+      "title": "Яндекс Go",
+      "amountKopecks": -73100,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "taxi",
+      "method": "online",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1223-1618",
+      "timestamp": "2026-12-23T16:18:00+03:00",
+      "title": "Яндекс Афиша",
+      "amountKopecks": -490000,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "entertainment",
+      "method": "online",
+      "status": "completed",
+      "note": "Два билета в театр"
+    },
+    {
+      "id": "demo-1223-1135",
+      "timestamp": "2026-12-23T11:35:00+03:00",
+      "title": "Денис Р.",
+      "amountKopecks": -125000,
+      "accountId": "main",
+      "type": "transfer",
+      "categoryId": "transfers",
+      "method": "sbp",
+      "status": "completed",
+      "note": "За обед",
+      "bank": "ВТБ",
+      "initials": "ДР"
+    },
+    {
+      "id": "demo-1223-0914",
+      "timestamp": "2026-12-23T09:14:00+03:00",
+      "title": "Цифровая карта",
+      "amountKopecks": -700000,
+      "accountId": "main",
+      "type": "internal",
+      "categoryId": "own",
+      "method": "internal",
+      "status": "completed",
+      "targetAccountId": "digital"
+    },
+    {
+      "id": "demo-1223-0705",
+      "timestamp": "2026-12-23T07:05:00+03:00",
+      "title": "Литрес",
+      "amountKopecks": -39900,
+      "accountId": "digital",
+      "type": "payment",
+      "categoryId": "subscriptions",
+      "method": "auto",
+      "status": "completed",
+      "note": "Подписка на книги",
+      "recurringId": "books"
+    },
+    {
+      "id": "demo-1222-1946",
+      "timestamp": "2026-12-22T19:46:00+03:00",
+      "title": "Перекрёсток",
+      "amountKopecks": -179315,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "groceries",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1222-1325",
+      "timestamp": "2026-12-22T13:25:00+03:00",
+      "title": "Теремок",
+      "amountKopecks": -56500,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "cafe",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1222-1027",
+      "timestamp": "2026-12-22T10:27:00+03:00",
+      "title": "Мосэнергосбыт",
+      "amountKopecks": -112348,
+      "accountId": "main",
+      "type": "payment",
+      "categoryId": "bills",
+      "method": "qr",
+      "status": "completed",
+      "note": "Электроэнергия за ноябрь"
+    },
+    {
+      "id": "demo-1221-2032",
+      "timestamp": "2026-12-21T20:32:00+03:00",
+      "title": "Золотое Яблоко",
+      "amountKopecks": -389000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "gifts",
+      "method": "qr",
+      "status": "completed",
+      "previousAttemptId": "demo-1221-2029"
+    },
+    {
+      "id": "demo-1221-2029",
+      "timestamp": "2026-12-21T20:29:00+03:00",
+      "title": "Золотое Яблоко",
+      "amountKopecks": -389000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "gifts",
+      "method": "card",
+      "status": "declined",
+      "statusReason": "Покупки по карте временно отключены"
+    },
+    {
+      "id": "demo-1221-1317",
+      "timestamp": "2026-12-21T13:17:00+03:00",
+      "title": "Карта «Тройка»",
+      "amountKopecks": -100000,
+      "accountId": "main",
+      "type": "payment",
+      "categoryId": "transit",
+      "method": "qr",
+      "status": "completed",
+      "note": "Пополнение транспортной карты"
+    },
+    {
+      "id": "demo-1221-0856",
+      "timestamp": "2026-12-21T08:56:00+03:00",
+      "title": "Surf Coffee",
+      "amountKopecks": -31000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "cafe",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1220-1831",
+      "timestamp": "2026-12-20T18:31:00+03:00",
+      "title": "Яндекс Go",
+      "amountKopecks": -48900,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "taxi",
+      "method": "online",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1220-1819",
+      "timestamp": "2026-12-20T18:19:00+03:00",
+      "title": "Яндекс Go",
+      "amountKopecks": -46200,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "taxi",
+      "method": "online",
+      "status": "cancelled",
+      "statusReason": "Поездка отменена без списания"
+    },
+    {
+      "id": "demo-1220-1447",
+      "timestamp": "2026-12-20T14:47:00+03:00",
+      "title": "Аптека «Ригла»",
+      "amountKopecks": -78350,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "health",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1220-1409",
+      "timestamp": "2026-12-20T14:09:00+03:00",
+      "title": "Лента",
+      "amountKopecks": -543716,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "groceries",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1219-1906",
+      "timestamp": "2026-12-19T19:06:00+03:00",
+      "title": "Хачапури и вино",
+      "amountKopecks": -326000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "cafe",
+      "method": "qr",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1219-1314",
+      "timestamp": "2026-12-19T13:14:00+03:00",
+      "title": "Михаил С.",
+      "amountKopecks": -235000,
+      "accountId": "main",
+      "type": "transfer",
+      "categoryId": "transfers",
+      "method": "sbp",
+      "status": "completed",
+      "note": "За аренду корта",
+      "bank": "СберБанк",
+      "initials": "МС"
+    },
+    {
+      "id": "demo-1219-1152",
+      "timestamp": "2026-12-19T11:52:00+03:00",
+      "title": "Ozon",
+      "amountKopecks": -378000,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "shopping",
+      "method": "online",
+      "status": "completed",
+      "note": "Чехол и зарядное устройство",
+      "refundTransactionIds": [
+        "demo-1224-1012"
+      ]
+    },
+    {
+      "id": "demo-1218-2241",
+      "timestamp": "2026-12-18T22:41:00+03:00",
+      "title": "Яндекс Go",
+      "amountKopecks": -89600,
+      "accountId": "digital",
+      "type": "purchase",
+      "categoryId": "taxi",
+      "method": "online",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1218-1834",
+      "timestamp": "2026-12-18T18:34:00+03:00",
+      "title": "Пятёрочка",
+      "amountKopecks": -98462,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "groceries",
+      "method": "card",
+      "status": "completed"
+    },
+    {
+      "id": "demo-1218-1111",
+      "timestamp": "2026-12-18T11:11:00+03:00",
+      "title": "Накопительный счёт",
+      "amountKopecks": -1200000,
+      "accountId": "main",
+      "type": "internal",
+      "categoryId": "own",
+      "method": "internal",
+      "status": "completed",
+      "targetAccountId": "savings"
+    },
+    {
+      "id": "demo-1218-0947",
+      "timestamp": "2026-12-18T09:47:00+03:00",
+      "title": "ООО «Маяк»",
+      "amountKopecks": 7200000,
+      "accountId": "main",
+      "type": "salary",
+      "categoryId": "salary",
+      "method": "bank",
+      "status": "completed",
+      "note": "Аванс за декабрь"
+    },
+    {
+      "id": "demo-1218-0832",
+      "timestamp": "2026-12-18T08:32:00+03:00",
+      "title": "Дринкит",
+      "amountKopecks": -28000,
+      "accountId": "main",
+      "type": "purchase",
+      "categoryId": "cafe",
+      "method": "card",
+      "status": "completed"
+    }
+  ]
+}
